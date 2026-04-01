@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0f0f0f;
+  --parchment: #f5f0e8;
+  --gold: #b8973a;
+  --slate: #2c3e50;
+  --cream: #faf7f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle parchment texture via CSS */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 20% 0%, rgba(184,151,58,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(44,62,80,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tool-card {
+  @apply bg-white border border-parchment-dark rounded-sm shadow-law transition-all duration-200;
+}
+
+.tool-card:hover {
+  @apply shadow-law-hover -translate-y-0.5;
+}
+
+.btn-primary {
+  @apply bg-slate text-white font-body font-medium text-sm px-5 py-2.5 rounded-sm 
+         hover:bg-ink transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-ghost {
+  @apply border border-slate-mid text-slate-mid font-body font-medium text-sm px-5 py-2.5 rounded-sm 
+         hover:border-slate hover:text-slate transition-colors duration-150;
+}
+
+.upload-zone {
+  @apply border-2 border-dashed border-parchment-dark rounded-sm p-10 text-center
+         hover:border-gold hover:bg-parchment/30 transition-all duration-200 cursor-pointer;
+}
+
+.upload-zone.active {
+  @apply border-gold bg-parchment/50;
+}
+
+.section-title {
+  @apply font-display text-3xl font-light tracking-wide text-ink;
+}
+
+.label {
+  @apply text-xs font-mono font-medium uppercase tracking-widest text-slate-light;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: #d4c9b0; border-radius: 3px; }
